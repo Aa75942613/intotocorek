@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gofret & Arkadaşları – Gelecek Zaman & Karşılaştırma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --bg: #fdf8f2;
+  --surface: #fff9f3;
+  --surface2: #fef3e6;
+  --border: rgba(160,100,40,0.15);
+  --text: #2d1f0e;
+  --text-muted: #7a5c3a;
+  --text-faint: #b89a78;
+  --primary: #c85a00;
+  --primary-hover: #a04500;
+  --primary-hl: #ffecd9;
+  --green: #2d7a3a;
+  --green-hl: #e3f5e6;
+  --blue: #1a5fa8;
+  --blue-hl: #e0eeff;
+  --red: #b81c1c;
+  --red-hl: #fde8e8;
+  --purple: #6b3fa0;
+  --purple-hl: #f0e8ff;
+  --gold: #b87a00;
+  --gold-hl: #fff4cc;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 8px rgba(100,60,10,0.10), 0 1px 2px rgba(100,60,10,0.07);
+  --shadow-lg: 0 8px 24px rgba(100,60,10,0.14);
+  --font-body: 'Nunito', sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --transition: 200ms cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"] {
+  --bg: #1a1208;
+  --surface: #241a0c;
+  --surface2: #2e2010;
+  --border: rgba(200,150,80,0.18);
+  --text: #f0e0c8;
+  --text-muted: #c4a07a;
+  --text-faint: #7a6040;
+  --primary: #ff8c40;
+  --primary-hover: #ffaa68;
+  --primary-hl: #3d2010;
+  --green: #50c060;
+  --green-hl: #0e2e14;
+  --blue: #5fa0e8;
+  --blue-hl: #0a1e34;
+  --red: #f06060;
+  --red-hl: #300a0a;
+  --purple: #b07ae8;
+  --purple-hl: #1e0e38;
+  --gold: #e0b840;
+  --gold-hl: #2a2000;
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: clamp(0.95rem, 1vw + 0.5rem, 1.05rem);
+  line-height: 1.65;
+  min-height: 100dvh;
+}
+/* ─── TOP BAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 0.6rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.topbar-title {
+  font-weight: 900; font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  color: var(--primary);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.topbar-title .mascots { font-size: 1.4rem; }
+.tab-row {
+  display: flex; gap: 0.3rem; flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.82rem; font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.tab-btn:hover { background: var(--primary-hl); color: var(--primary); border-color: var(--primary); }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 8px rgba(200,90,0,0.3); }
+.theme-toggle {
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-muted);
+  border-radius: 99px;
+  padding: 0.3rem 0.7rem;
+  font-size: 1rem; cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--primary-hl); color: var(--primary); }
+
+/* ─── MAIN ─── */
+.main { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── HERO BANNER ─── */
+.hero-banner {
+  background: linear-gradient(135deg, var(--primary-hl) 0%, var(--gold-hl) 50%, var(--green-hl) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.mascot-row { display: flex; gap: 0.6rem; font-size: 2.4rem; }
+.hero-text h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 900; color: var(--primary); }
+.hero-text p { color: var(--text-muted); font-size: 0.93rem; margin-top: 0.3rem; max-width: 55ch; }
+
+/* ─── SECTION HEADING ─── */
+.section-heading {
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-subheading {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.block { margin-bottom: 2rem; }
+hr.divider { border: none; border-top: 1.5px solid var(--border); margin: 2rem 0; }
+
+/* ─── GRAMMAR TABLE ─── */
+.grammar-table {
+  width: 100%; border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 0.93rem;
+  margin-bottom: 1rem;
+}
+.grammar-table thead th {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+.grammar-table tbody tr:nth-child(even) { background: var(--surface2); }
+.grammar-table tbody tr:nth-child(odd) { background: var(--surface); }
+.grammar-table tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.grammar-table tbody tr:last-child td { border-bottom: none; }
+.form-type {
+  display: inline-block;
+  font-size: 0.75rem; font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+  letter-spacing: 0.03em;
+  margin-right: 0.3rem;
+}
+.form-aff { background: var(--green-hl); color: var(--green); }
+.form-neg { background: var(--red-hl); color: var(--red); }
+.form-q-aff { background: var(--blue-hl); color: var(--blue); }
+.form-q-neg { background: var(--purple-hl); color: var(--purple); }
+
+.turkish { font-weight: 800; font-size: 1rem; }
+.suffix-hl { color: var(--primary); }
+.english { color: var(--text-muted); font-size: 0.88rem; font-style: italic; }
+.mascot-tag {
+  font-size: 0.82rem; font-weight: 700;
+  background: var(--gold-hl); color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 0.1rem 0.6rem;
+}
+
+/* ─── INFO BOX ─── */
+.info-box {
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex; gap: 0.75rem;
+}
+.info-box.green { background: var(--green-hl); border-color: var(--green); }
+.info-box.blue { background: var(--blue-hl); border-color: var(--blue); }
+.info-box.gold { background: var(--gold-hl); border-color: var(--gold); }
+.info-box.red { background: var(--red-hl); border-color: var(--red); }
+.info-box.purple { background: var(--purple-hl); border-color: var(--purple); }
+.info-box-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1.4; }
+.info-box-body { flex: 1; }
+.info-box-body strong { display: block; font-weight: 800; margin-bottom: 0.2rem; }
+.info-box-body p, .info-box-body ul { color: var(--text-muted); font-size: 0.91rem; }
+.info-box-body ul { padding-left: 1.2rem; }
+.info-box-body li { margin-bottom: 0.15rem; }
+
+/* ─── EXERCISE CARD ─── */
+.exercise-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.exercise-label {
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.exercise-prompt {
+  font-size: 0.97rem; margin-bottom: 1rem; color: var(--text);
+}
+.exercise-prompt .mascot-speech {
+  font-family: var(--font-serif);
+  font-size: 1.05rem; font-style: italic;
+  border-left: 3px solid var(--primary);
+  padding-left: 0.8rem; margin: 0.5rem 0;
+  color: var(--text);
+}
+
+/* ─── MULTIPLE CHOICE ─── */
+.choice-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.choice-item button {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.95rem; font-weight: 600;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.choice-item button:hover:not(:disabled) { background: var(--primary-hl); border-color: var(--primary); color: var(--primary); }
+.choice-item button.correct { background: var(--green-hl); border-color: var(--green); color: var(--green); }
+.choice-item button.wrong { background: var(--red-hl); border-color: var(--red); color: var(--red); }
+.choice-item button:disabled { cursor: default; }
+.choice-icon { font-size: 1.1rem; }
+
+/* ─── FILL IN BLANK ─── */
+.fib-sentence {
+  font-size: 1rem; margin-bottom: 0.7rem;
+  display: flex; align-items: baseline; gap: 0.3rem; flex-wrap: wrap;
+}
+.fib-input {
+  font-family: var(--font-body);
+  font-size: 0.95rem; font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  color: var(--text);
+  width: 160px;
+  transition: border-color var(--transition), background var(--transition);
+  outline: none;
+}
+.fib-input:focus { border-color: var(--primary); background: var(--primary-hl); }
+.fib-input.correct { border-color: var(--green); background: var(--green-hl); color: var(--green); }
+.fib-input.wrong { border-color: var(--red); background: var(--red-hl); color: var(--red); }
+.fib-feedback { font-size: 0.82rem; font-weight: 700; margin-left: 0.3rem; }
+.fib-feedback.ok { color: var(--green); }
+.fib-feedback.err { color: var(--red); }
+
+/* ─── CLASSIFY DRAG ─── */
+.classify-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+@media (max-width: 580px) { .classify-wrapper { grid-template-columns: 1fr; } }
+.classify-zone {
+  background: var(--surface2);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 140px;
+  transition: border-color var(--transition), background var(--transition);
+}
+.classify-zone.drag-over { border-color: var(--primary); background: var(--primary-hl); }
+.classify-zone-title {
+  font-size: 0.82rem; font-weight: 900; letter-spacing: 0.04em;
+  text-transform: uppercase; margin-bottom: 0.7rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.classify-zone-title.green { color: var(--green); }
+.classify-zone-title.blue { color: var(--blue); }
+.classify-zone-title.red { color: var(--red); }
+.classify-zone-title.purple { color: var(--purple); }
+.dropped-items { display: flex; flex-direction: column; gap: 0.4rem; }
+.sentence-chip {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.88rem; font-weight: 600;
+  cursor: grab;
+  transition: box-shadow var(--transition), transform var(--transition);
+  user-select: none;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.sentence-chip:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.sentence-chip.correct-placed { background: var(--green-hl); border-color: var(--green); cursor: default; }
+.sentence-chip.wrong-placed { background: var(--red-hl); border-color: var(--red); }
+.chip-bank { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+/* ─── GIBI / KADAR TABLE ─── */
+.compare-table {
+  width: 100%; border-collapse: collapse; font-size: 0.93rem;
+  box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 1rem;
+}
+.compare-table th {
+  padding: 0.7rem 1rem; font-weight: 800; font-size: 0.88rem;
+  text-align: center;
+}
+.compare-table th.gibi-h { background: var(--blue); color: #fff; }
+.compare-table th.kadar-h { background: var(--green); color: #fff; }
+.compare-table th.both-h { background: var(--purple); color: #fff; }
+.compare-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(odd) td { background: var(--surface); }
+.compare-table tr:nth-child(even) td { background: var(--surface2); }
+.gibi-ex { font-weight: 700; color: var(--blue); }
+.kadar-ex { font-weight: 700; color: var(--green); }
+
+/* ─── BUTTONS ─── */
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.9rem; font-weight: 800;
+  padding: 0.55rem 1.3rem;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.btn-primary {
+  background: var(--primary); color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(200,90,0,0.25);
+}
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--surface2); color: var(--text-muted);
+  border-color: var(--border);
+}
+.btn-secondary:hover { background: var(--primary-hl); color: var(--primary); border-color: var(--primary); }
+.btn-sm { font-size: 0.82rem; padding: 0.35rem 0.9rem; }
+
+/* ─── SCORE BADGE ─── */
+.score-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--gold-hl); color: var(--gold);
+  border: 1.5px solid var(--gold);
+  border-radius: 99px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 800; font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.result-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+/* ─── REVEAL ─── */
+.reveal-btn { margin-top: 0.6rem; }
+.answer-reveal {
+  display: none;
+  margin-top: 0.5rem;
+  background: var(--green-hl);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  font-size: 0.91rem;
+  color: var(--green);
+  font-weight: 700;
+}
+.answer-reveal.open { display: block; }
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar-wrap {
+  background: var(--surface2);
+  border-radius: 99px;
+  height: 8px; overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transition: width 0.5s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<header class="topbar">
+  <div class="topbar-title">
+    <span class="mascots">🐕🐈🐹🐇</span>
+    Gofret & Arkadaşları
+  </div>
+  <nav class="tab-row" role="tablist" aria-label="Aktivite bölümleri">
+    <button class="tab-btn active" data-tab="tab-intro" role="tab">🏠 Giriş</button>
+    <button class="tab-btn" data-tab="tab-future" role="tab">⏩ Gelecek Zaman</button>
+    <button class="tab-btn" data-tab="tab-classify" role="tab">🗂️ Sınıflandır</button>
+    <button class="tab-btn" data-tab="tab-gibi-kadar" role="tab">⚖️ Gibi vs Kadar</button>
+    <button class="tab-btn" data-tab="tab-practice" role="tab">✏️ Alıştırma</button>
+  </nav>
+  <button class="theme-toggle" data-theme-toggle aria-label="Temayı değiştir">🌙</button>
+</header>
+
+<!-- ─── MAIN CONTENT ─── -->
+<main class="main">
+
+  <!-- ══════════════════════════════════════════
+       TAB 1 — GİRİŞ
+  ══════════════════════════════════════════ -->
+  <section id="tab-intro" class="section active" role="tabpanel">
+    <div class="hero-banner">
+      <div class="mascot-row">
+        <span title="Gofret – büyük, kahverengi köpek">🐕</span>
+        <span title="Tırmık – turuncu tekir kedi">🐈</span>
+        <span title="Ekmek – açık kahverengi hamster">🐹</span>
+        <span title="Çörek – açık kahverengi/beyazımsı tavşan">🐇</span>
+      </div>
+      <div class="hero-text">
+        <h2>Gofret, Tırmık, Ekmek ve Çörek'e Hoş Geldiniz!</h2>
+        <p>Bu aktivitede <strong>gelecek zamanın dört biçimini</strong> (olumlu, olumsuz, soru-olumlu, soru-olumsuz) ve <strong>gibi / kadar</strong> karşılaştırma yapısını maskotlarımızla keşfediyoruz.</p>
+      </div>
+    </div>
+
+    <div class="info-box gold">
+      <div class="info-box-icon">🐇</div>
+      <div class="info-box-body">
+        <strong>Yeni Maskotumuz: Çörek! 🐹😤</strong>
+        <p>Çörek, açık kahverengi/beyazımsı bir tavşandır. Çok hızlı koşar — <em>rüzgar kadar hızlı!</em> Ama <strong>son derece sinirli</strong> biri: her şey onu çıldırtır! <em>Gofret kadar sakin değil.</em> Bu hafta onunla tanışıyoruz!</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;">
+      <div class="info-box green" style="flex-direction:column;align-items:center;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.4rem;">🐕</div>
+        <div class="info-box-body"><strong>Gofret</strong><p>Büyük, kahverengi köpek 🟤</p><p style="font-size:0.82rem;color:var(--text-muted);">Sevimli ve meraklı</p></div>
+      </div>
+      <div class="info-box blue" style="flex-direction:column;align-items:center;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.4rem;">🐈</div>
+        <div class="info-box-body"><strong>Tırmık</strong><p>Turuncu tekir kedi 🟠</p><p style="font-size:0.82rem;color:var(--text-muted);">Çok çalışkan, biraz inatçı</p></div>
+      </div>
+      <div class="info-box purple" style="flex-direction:column;align-items:center;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.4rem;">🐹</div>
+        <div class="info-box-body"><strong>Ekmek</strong><p>Açık kahverengi hamster 🟤</p><p style="font-size:0.82rem;color:var(--text-muted);">Her zaman aç, çok neşeli</p></div>
+      </div>
+      <div class="info-box gold" style="flex-direction:column;align-items:center;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.4rem;">🐇</div>
+        <div class="info-box-body"><strong>Çörek</strong><p>Açık kahverengi/beyazımsı tavşan 🤍🟤</p><p style="font-size:0.82rem;color:var(--text-muted);">Çok hızlı, ÇOK sinirli 😤</p></div>
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-icon">🗺️</div>
+      <div class="info-box-body">
+        <strong>Aktivite Haritası</strong>
+        <ul>
+          <li><strong>⏩ Gelecek Zaman</strong> — 4 form tablosu + mascot örnekleri</li>
+          <li><strong>🗂️ Sınıflandır</strong> — Cümleleri doğru sütuna sürükle-bırak</li>
+          <li><strong>⚖️ Gibi vs Kadar</strong> — Kural kutusu + maskot karşılaştırmaları</li>
+          <li><strong>✏️ Alıştırma</strong> — Boşluk doldurma + çoktan seçmeli sorular</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TAB 2 — GELECEK ZAMAN (4 FORMS)
+  ══════════════════════════════════════════ -->
+  <section id="tab-future" class="section" role="tabpanel">
+    <div class="block">
+      <h2 class="section-heading">⏩ Gelecek Zamanın Dört Biçimi</h2>
+      <p class="section-subheading">Gofret, Tırmık, Ekmek ve Çörek örneklerle gösteriyor — <em>gelmek</em> fiiliyle.</p>
+
+      <div class="info-box gold" style="margin-bottom:1.25rem;">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-body">
+          <strong>Yapı Hatırlatıcısı</strong>
+          <p><strong>Olumlu:</strong> kök + <span style="color:var(--primary);font-weight:800;">-acak/-ecek</span> + kişi eki &nbsp;|&nbsp; <strong>Olumsuz:</strong> kök + <span style="color:var(--red);font-weight:800;">-ma/-me</span> + <span style="color:var(--primary);font-weight:800;">-yacak/-yecek</span> + kişi eki</p>
+          <p style="margin-top:0.3rem;"><strong>Soru:</strong> <em>gelecek</em> + <span style="color:var(--blue);font-weight:800;">misin?</span> &nbsp;→&nbsp; <span style="color:var(--blue);">gelecek misin?</span> &nbsp;|&nbsp; <strong>Olumsuz soru:</strong> <em>gelmeyecek</em> + <span style="color:var(--purple);font-weight:800;">misin?</span> &nbsp;→&nbsp; <span style="color:var(--purple);">gelmeyecek misin?</span></p>
+        </div>
+      </div>
+
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th style="width:18%">Biçim</th>
+            <th style="width:26%">Türkçe Örnek</th>
+            <th style="width:30%">İngilizce</th>
+            <th>Maskot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- AFFIRMATIVE -->
+          <tr>
+            <td><span class="form-type form-aff">✅ Olumlu</span></td>
+            <td class="turkish">Gofret park<span class="suffix-hl">a</span> <span class="suffix-hl">gelecek</span>.</td>
+            <td class="english">Gofret will come to the park.</td>
+            <td><span class="mascot-tag">🐕 Gofret</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-aff">✅ Olumlu</span></td>
+            <td class="turkish">Çörek yarın <span class="suffix-hl">koşacak</span>.</td>
+            <td class="english">Çörek will run tomorrow.</td>
+            <td><span class="mascot-tag">🐇 Çörek</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-aff">✅ Olumlu</span></td>
+            <td class="turkish">Sen de bize <span class="suffix-hl">geleceksin</span>.</td>
+            <td class="english">You will come to us too.</td>
+            <td><span class="mascot-tag">👤 Sen</span></td>
+          </tr>
+          <!-- NEGATIVE -->
+          <tr>
+            <td><span class="form-type form-neg">❌ Olumsuz</span></td>
+            <td class="turkish">Tırmık bugün <span class="suffix-hl">gelmeyecek</span>.</td>
+            <td class="english">Tırmık will not come today.</td>
+            <td><span class="mascot-tag">🐈 Tırmık</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-neg">❌ Olumsuz</span></td>
+            <td class="turkish">Ekmek havuç <span class="suffix-hl">yemeyecek</span>.</td>
+            <td class="english">Ekmek will not eat carrot.</td>
+            <td><span class="mascot-tag">🐹 Ekmek</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-neg">❌ Olumsuz</span></td>
+            <td class="turkish">Sen <span class="suffix-hl">gelmeyeceksin</span>.</td>
+            <td class="english">You will not come.</td>
+            <td><span class="mascot-tag">👤 Sen</span></td>
+          </tr>
+          <!-- QUESTION AFFIRMATIVE -->
+          <tr>
+            <td><span class="form-type form-q-aff">❓✅ Olumlu Soru</span></td>
+            <td class="turkish">Çörek yarın <span class="suffix-hl">gelecek mi</span>?</td>
+            <td class="english">Will Çörek come tomorrow?</td>
+            <td><span class="mascot-tag">🐇 Çörek</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-q-aff">❓✅ Olumlu Soru</span></td>
+            <td class="turkish">Sen de <span class="suffix-hl">gelecek misin</span>?</td>
+            <td class="english">Will you come too?</td>
+            <td><span class="mascot-tag">👤 Sen</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-q-aff">❓✅ Olumlu Soru</span></td>
+            <td class="turkish">Gofret parkta <span class="suffix-hl">oynayacak mı</span>?</td>
+            <td class="english">Will Gofret play in the park?</td>
+            <td><span class="mascot-tag">🐕 Gofret</span></td>
+          </tr>
+          <!-- QUESTION NEGATIVE -->
+          <tr>
+            <td><span class="form-type form-q-neg">❓❌ Olumsuz Soru</span></td>
+            <td class="turkish">Tırmık <span class="suffix-hl">gelmeyecek mi</span>?</td>
+            <td class="english">Won't Tırmık come? / Isn't Tırmık going to come?</td>
+            <td><span class="mascot-tag">🐈 Tırmık</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-q-neg">❓❌ Olumsuz Soru</span></td>
+            <td class="turkish">Sen <span class="suffix-hl">gelmeyecek misin</span>?</td>
+            <td class="english">Won't you come?</td>
+            <td><span class="mascot-tag">👤 Sen</span></td>
+          </tr>
+          <tr>
+            <td><span class="form-type form-q-neg">❓❌ Olumsuz Soru</span></td>
+            <td class="turkish">Ekmek havuç <span class="suffix-hl">yemeyecek mi</span>?</td>
+            <td class="english">Won't Ekmek eat carrot?</td>
+            <td><span class="mascot-tag">🐹 Ekmek</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box red">
+        <div class="info-box-icon">⚠️</div>
+        <div class="info-box-body">
+          <strong>Dikkat: Soru "mi" her zaman ayrı yazılır!</strong>
+          <p><em>gelecek<strong> mi</strong>?</em> ✅ &nbsp;&nbsp; <em>gelecek<strong>mi</strong>?</em> ❌ — "mi/mı/mu/mü" ayrı yazılır, ancak sesli harfe göre değişir.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 class="section-heading" style="font-size:1.05rem;margin-bottom:0.5rem;">📖 Mascot Diyaloğu</h3>
+      <p class="section-subheading">Çörek parkta arkadaşlarıyla konuşuyor.</p>
+
+      <div class="exercise-card">
+        <div class="exercise-label">🐹 Çörek'in Soruları</div>
+        <div>
+          <div class="mascot-speech" style="border-left-color:var(--gold);">
+            🐇 <strong>Çörek:</strong> "Gofret, yarın parkta <em>oynayacak mısın</em>?"<br>
+            🐾 <strong>Gofret:</strong> "Evet, <em>oynayacağım</em>! Sen de <em>gelecek misin</em>?"<br>
+            🐇 <strong>Çörek:</strong> "Tabii! Ama Tırmık <em>gelmeyecek</em>. O kitap okuyacak."<br>
+            🍩 <strong>Ekmek:</strong> "Tırmık gerçekten <em>gelmeyecek mi</em>?! Üzüldüm…"
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TAB 3 — SINIFLANDIR (SORT ACTIVITY)
+  ══════════════════════════════════════════ -->
+  <section id="tab-classify" class="section" role="tabpanel">
+    <div class="block">
+      <h2 class="section-heading">🗂️ Cümleleri Sınıflandır</h2>
+      <p class="section-subheading">Her cümleyi doğru sütuna sürükleyin (veya <strong>tıklayın</strong> ve ardından sütun butonuna tıklayın).</p>
+
+      <div class="chip-bank" id="chip-bank"></div>
+
+      <div class="classify-wrapper">
+        <div class="classify-zone" id="zone-aff" data-label="aff">
+          <div class="classify-zone-title green">✅ Olumlu</div>
+          <div class="dropped-items" id="drop-aff"></div>
+        </div>
+        <div class="classify-zone" id="zone-neg" data-label="neg">
+          <div class="classify-zone-title red">❌ Olumsuz</div>
+          <div class="dropped-items" id="drop-neg"></div>
+        </div>
+        <div class="classify-zone" id="zone-qaff" data-label="qaff">
+          <div class="classify-zone-title blue">❓✅ Olumlu Soru</div>
+          <div class="dropped-items" id="drop-qaff"></div>
+        </div>
+        <div class="classify-zone" id="zone-qneg" data-label="qneg">
+          <div class="classify-zone-title purple">❓❌ Olumsuz Soru</div>
+          <div class="dropped-items" id="drop-qneg"></div>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <button class="btn btn-primary btn-sm" onclick="checkClassify()">✅ Kontrol et</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetClassify()">🔄 Sıfırla</button>
+        <span class="score-badge" id="classify-score" style="display:none;"></span>
+      </div>
+
+      <div class="answer-reveal" id="classify-answer">
+        <strong>Cevaplar:</strong><br>
+        ✅ Olumlu: Çörek koşacak. / Gofret gelecek. / Ekmek yiyecek.<br>
+        ❌ Olumsuz: Tırmık gelmeyecek. / Çörek uyumayacak. / Ekmek kaçmayacak.<br>
+        ❓✅ Olumlu Soru: Çörek gelecek mi? / Gofret oynayacak mı? / Sen de gelecek misin?<br>
+        ❓❌ Olumsuz Soru: Tırmık gelmeyecek mi? / Ekmek yemeyecek mi? / Sen gelmeyecek misin?
+      </div>
+      <button class="btn btn-secondary btn-sm reveal-btn" onclick="toggleReveal('classify-answer', this)">💡 Cevapları Göster</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TAB 4 — GİBİ vs KADAR
+  ══════════════════════════════════════════ -->
+  <section id="tab-gibi-kadar" class="section" role="tabpanel">
+    <div class="block">
+      <h2 class="section-heading">⚖️ Gibi ve Kadar</h2>
+      <p class="section-subheading">Maskotlarımızla karşılaştırma yapıyoruz. Hangi yapının ne zaman kullanıldığını öğrenelim.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
+        <div class="info-box blue">
+          <div class="info-box-icon">🔵</div>
+          <div class="info-box-body">
+            <strong>GİBİ = "like" (Benzerlik)</strong>
+            <p>Yapı: <strong>X gibi</strong> + sıfat/fiil</p>
+            <p style="margin-top:0.4rem;"><em>Çörek, tavşan <strong>gibi</strong> hızlı.</em><br><small>(Çörek is fast like a rabbit.)</small></p>
+            <p style="margin-top:0.3rem;"><strong>Mini Kural:</strong> "Bu şey o şeye benziyor."</p>
+          </div>
+        </div>
+        <div class="info-box green">
+          <div class="info-box-icon">🟢</div>
+          <div class="info-box-body">
+            <strong>KADAR = "as…as" (Eşitlik)</strong>
+            <p>Yapı: <strong>X Y kadar</strong> + sıfat</p>
+            <p style="margin-top:0.4rem;"><em>Çörek, Gofret <strong>kadar</strong> hızlı.</em><br><small>(Çörek is as fast as Gofret.)</small></p>
+            <p style="margin-top:0.3rem;"><strong>Mini Kural:</strong> "İkisi aynı seviyede."</p>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table" style="margin-bottom:1.25rem;">
+        <thead>
+          <tr>
+            <th class="gibi-h">🔵 GİBİ (like)</th>
+            <th class="kadar-h">🟢 KADAR (as … as)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="gibi-ex">Ekmek, bebek gibi uyuyor.</span><br><small>Ekmek sleeps like a baby.</small></td>
+            <td><span class="kadar-ex">Ekmek, Çörek kadar tatlı.</span><br><small>Ekmek is as sweet as Çörek.</small></td>
+          </tr>
+          <tr>
+            <td><span class="gibi-ex">Tırmık, aslan gibi cesur.</span><br><small>Tırmık is brave like a lion.</small></td>
+            <td><span class="kadar-ex">Tırmık, Gofret kadar cesur.</span><br><small>Tırmık is as brave as Gofret.</small></td>
+          </tr>
+          <tr>
+            <td><span class="gibi-ex">Çörek, kuş gibi hafif.</span><br><small>Çörek is as light as a feather / like a bird.</small></td>
+            <td><span class="kadar-ex">Çörek, Tırmık kadar hafif.</span><br><small>Çörek is as light as Tırmık.</small></td>
+          </tr>
+          <tr>
+            <td><span class="gibi-ex">Gofret, su gibi para harcıyor.</span><br><small>Gofret spends money like water.</small></td>
+            <td><span class="kadar-ex">Gofret, Ekmek kadar hızlı yiyor.</span><br><small>Gofret eats as fast as Ekmek.</small></td>
+          </tr>
+          <tr>
+            <td><span class="gibi-ex">Ekmek, keçi gibi inatçı.</span><br><small>Ekmek is stubborn like a goat.</small></td>
+            <td><span class="kadar-ex">Ekmek, Gofret kadar inatçı.</span><br><small>Ekmek is as stubborn as Gofret.</small></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box purple">
+        <div class="info-box-icon">⚠️</div>
+        <div class="info-box-body">
+          <strong>Önemli: Bazen İkisi Benzer Ama Farklı!</strong>
+          <p>Özellikle zamirlerle her ikisi de kullanılabilir ama anlamları farklıdır:</p>
+          <ul>
+            <li><em>Çörek, <strong>Gofret gibi</strong> koşuyor.</em> → Çörek runs like Gofret. (benzerlik / similarity)</li>
+            <li><em>Çörek, <strong>Gofret kadar</strong> iyi koşuyor.</em> → Çörek runs as well as Gofret. (eşitlik / equality)</li>
+          </ul>
+          <p style="margin-top:0.4rem;font-weight:700;color:var(--purple);">Aynı kişiler — farklı anlam! / Same people — different meaning!</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 class="section-heading" style="font-size:1.05rem;margin-bottom:0.5rem;">🐹 Çörek'in Karşılaştırmaları</h3>
+      <p class="section-subheading">Yeni maskotumuz kendini tanıtıyor. Her cümleyi okuyun ve içinde "gibi" mi "kadar" mı olduğunu düşünün.</p>
+
+      <div class="exercise-card">
+        <div class="exercise-label">📝 Çörek'in Günlüğü</div>
+        <div style="font-family:var(--font-serif);font-size:1.05rem;line-height:2;color:var(--text);">
+          <p>Ben Çörek'im. Açık kahverengi, beyazımsı bir tavşanım. 🐇</p>
+          <p>Ben, <span style="color:var(--blue);font-weight:700;">Gofret gibi</span> meraklıyım. Ama <span style="color:var(--green);font-weight:700;">Tırmık kadar</span> çalışkan değilim.</p>
+          <p>Çok hızlı koşarım. <span style="color:var(--blue);font-weight:700;">Rüzgar gibi</span> koşarım! Gofret de hızlı ama <span style="color:var(--green);font-weight:700;">benim kadar</span> hızlı değil.</p>
+          <p>Ekmek çok tatlı. Ben de <span style="color:var(--green);font-weight:700;">Ekmek kadar</span> tatlıyım. (En azından öyle düşünüyorum! 😄)</p>
+          <p>Geceleri <span style="color:var(--blue);font-weight:700;">bebek gibi</span> uyurum. 💤</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TAB 5 — ALIŞTIRMA (EXERCISES)
+  ══════════════════════════════════════════ -->
+  <section id="tab-practice" class="section" role="tabpanel">
+    <div class="block">
+      <h2 class="section-heading">✏️ Alıştırma Zamanı!</h2>
+      <p class="section-subheading">Hem gelecek zaman biçimlerini hem de gibi/kadar yapısını test ediyoruz.</p>
+
+      <!-- PART A: Multiple choice - identify form -->
+      <div class="exercise-card" id="mc-exercise">
+        <div class="exercise-label">🅐 Bölüm A — Biçimi Tanı: Çoktan Seçmeli</div>
+        <p class="exercise-prompt">Her cümleyi okuyun ve doğru biçimi seçin.</p>
+        <div id="mc-container"></div>
+        <div class="result-row">
+          <span class="score-badge" id="mc-score" style="display:none;"></span>
+          <button class="btn btn-secondary btn-sm" onclick="resetMC()">🔄 Sıfırla</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- PART B: Fill in the blank - gibi / kadar -->
+      <div class="exercise-card" id="fib-exercise">
+        <div class="exercise-label">🅑 Bölüm B — Boşluk Doldur: Gibi mi, Kadar mı?</div>
+        <p class="exercise-prompt">Cümlelere <strong>gibi</strong> veya <strong>kadar</strong> yazın. Bazen ikisi de doğru olabilir — anlamı göz önünde bulundurun!</p>
+        <div id="fib-container"></div>
+        <div class="result-row">
+          <button class="btn btn-primary btn-sm" onclick="checkFIB()">✅ Hepsini kontrol et</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetFIB()">🔄 Sıfırla</button>
+          <span class="score-badge" id="fib-score" style="display:none;"></span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- PART C: Fill in verb form -->
+      <div class="exercise-card" id="verb-exercise">
+        <div class="exercise-label">🅒 Bölüm C — Fiili Doğru Biçimde Yaz</div>
+        <p class="exercise-prompt">Parantezdeki fiilin doğru gelecek zaman biçimini yazın. Biçim etiketlerine bakın!</p>
+        <div id="verb-container"></div>
+        <div class="result-row">
+          <button class="btn btn-primary btn-sm" onclick="checkVerb()">✅ Kontrol et</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetVerb()">🔄 Sıfırla</button>
+          <span class="score-badge" id="verb-score" style="display:none;"></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ─── THEME TOGGLE ───
+(function(){
+  const btn = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let dark = matchMedia('(prefers-color-scheme:dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  btn.textContent = dark ? '☀️' : '🌙';
+  btn.addEventListener('click', () => {
+    dark = !dark;
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    btn.textContent = dark ? '☀️' : '🌙';
+  });
+})();
+
+// ─── TABS ───
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ─── REVEAL ───
+function toggleReveal(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  btn.textContent = el.classList.contains('open') ? '🙈 Cevapları Gizle' : '💡 Cevapları Göster';
+}
+
+// ─── CLASSIFY ACTIVITY ───
+const classifyData = [
+  { text: 'Çörek koşacak.', emoji: '🐇', label: 'aff' },
+  { text: 'Gofret gelecek.', emoji: '🐾', label: 'aff' },
+  { text: 'Ekmek yiyecek.', emoji: '🐹', label: 'aff' },
+  { text: 'Tırmık gelmeyecek.', emoji: '🐾', label: 'neg' },
+  { text: 'Çörek uyumayacak.', emoji: '🐇', label: 'neg' },
+  { text: 'Ekmek kaçmayacak.', emoji: '🐹', label: 'neg' },
+  { text: 'Çörek gelecek mi?', emoji: '🐇', label: 'qaff' },
+  { text: 'Gofret oynayacak mı?', emoji: '🐾', label: 'qaff' },
+  { text: 'Sen de gelecek misin?', emoji: '👤', label: 'qaff' },
+  { text: 'Tırmık gelmeyecek mi?', emoji: '🐾', label: 'qneg' },
+  { text: 'Ekmek yemeyecek mi?', emoji: '🐹', label: 'qneg' },
+  { text: 'Sen gelmeyecek misin?', emoji: '👤', label: 'qneg' },
+];
+
+let classifyState = {};
+
+function buildClassify() {
+  classifyState = {};
+  const bank = document.getElementById('chip-bank');
+  bank.innerHTML = '';
+  ['drop-aff','drop-neg','drop-qaff','drop-qneg'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+  document.getElementById('classify-score').style.display = 'none';
+
+  const shuffled = [...classifyData].sort(() => Math.random() - 0.5);
+  shuffled.forEach((item, i) => {
+    const chip = makeChip(item, i);
+    bank.appendChild(chip);
+    classifyState[i] = { data: item, currentZone: 'bank' };
+  });
+
+  // Make zones droppable
+  ['zone-aff','zone-neg','zone-qaff','zone-qneg'].forEach(zoneId => {
+    const zone = document.getElementById(zoneId);
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const idx = e.dataTransfer.getData('text/plain');
+      placeChip(parseInt(idx), zone.dataset.label);
+    });
+  });
+}
+
+function makeChip(item, i) {
+  const chip = document.createElement('div');
+  chip.className = 'sentence-chip';
+  chip.draggable = true;
+  chip.dataset.idx = i;
+  chip.innerHTML = `<span>${item.emoji}</span><span>${item.text}</span>`;
+  chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', i); });
+  // Click-to-select for mobile
+  chip.addEventListener('click', () => {
+    if (chip.dataset.selected) {
+      delete chip.dataset.selected;
+      chip.style.outline = '';
+    } else {
+      document.querySelectorAll('.sentence-chip[data-selected]').forEach(c => { delete c.dataset.selected; c.style.outline = ''; });
+      chip.dataset.selected = '1';
+      chip.style.outline = '2px solid var(--primary)';
+    }
+  });
+  return chip;
+}
+
+function placeChip(idx, zoneLabel) {
+  const item = classifyState[idx];
+  if (!item) return;
+
+  // Remove from current location
+  const existing = document.querySelector(`.sentence-chip[data-idx="${idx}"]`);
+  if (existing) existing.remove();
+
+  const dropArea = document.getElementById('drop-' + zoneLabel);
+  const chip = makeChip(item.data, idx);
+  chip.style.outline = '';
+  delete chip.dataset.selected;
+  dropArea.appendChild(chip);
+  classifyState[idx].currentZone = zoneLabel;
+}
+
+// Zone buttons for mobile
+['aff','neg','qaff','qneg'].forEach(label => {
+  const zone = document.getElementById('zone-' + label);
+  zone.addEventListener('click', () => {
+    const selected = document.querySelector('.sentence-chip[data-selected]');
+    if (selected) {
+      const idx = parseInt(selected.dataset.idx);
+      placeChip(idx, label);
+    }
+  });
+});
+
+function checkClassify() {
+  let correct = 0;
+  Object.entries(classifyState).forEach(([i, state]) => {
+    const chip = document.querySelector(`.sentence-chip[data-idx="${i}"]`);
+    if (!chip) return;
+    if (state.currentZone === state.data.label) {
+      chip.classList.add('correct-placed');
+      chip.classList.remove('wrong-placed');
+      correct++;
+    } else if (state.currentZone !== 'bank') {
+      chip.classList.add('wrong-placed');
+      chip.classList.remove('correct-placed');
+    }
+  });
+  const total = classifyData.length;
+  const sb = document.getElementById('classify-score');
+  sb.textContent = `🏆 ${correct} / ${total}`;
+  sb.style.display = 'inline-flex';
+}
+
+function resetClassify() {
+  document.getElementById('classify-answer').classList.remove('open');
+  document.querySelector('.reveal-btn').textContent = '💡 Cevapları Göster';
+  buildClassify();
+}
+
+buildClassify();
+
+// ─── MULTIPLE CHOICE ───
+const mcData = [
+  { sentence: 'Çörek yarın parkta oynayacak.', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 0, emoji: '🐹' },
+  { sentence: 'Tırmık bugün gelmeyecek.', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 1, emoji: '🐾' },
+  { sentence: 'Gofret bisiklete binecek mi?', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 2, emoji: '🐾' },
+  { sentence: 'Sen gelmeyecek misin?', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 3, emoji: '👤' },
+  { sentence: 'Ekmek bu havucu yemeyecek mi?', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 3, emoji: '🐹' },
+  { sentence: 'Biz hep birlikte koşacağız.', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 0, emoji: '🐾🐇🍩' },
+  { sentence: 'Çörek seninle gitmeyecek.', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 1, emoji: '🐹' },
+  { sentence: 'Gofret de gelecek misin — demek istiyor.', options: ['✅ Olumlu','❌ Olumsuz','❓✅ Olumlu Soru','❓❌ Olumsuz Soru'], answer: 2, emoji: '🐾' },
+];
+
+let mcScore = 0;
+let mcAnswered = 0;
+
+function buildMC() {
+  mcScore = 0; mcAnswered = 0;
+  document.getElementById('mc-score').style.display = 'none';
+  const container = document.getElementById('mc-container');
+  container.innerHTML = '';
+  mcData.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.style.marginBottom = '1.25rem';
+    div.innerHTML = `<p style="font-weight:700;margin-bottom:0.5rem;">${qi+1}. ${q.emoji} <em>${q.sentence}</em></p>`;
+    const ul = document.createElement('ul');
+    ul.className = 'choice-list';
+    q.options.forEach((opt, oi) => {
+      const li = document.createElement('li');
+      li.className = 'choice-item';
+      const btn = document.createElement('button');
+      btn.innerHTML = `<span class="choice-icon">${['✅','❌','❓✅','❓❌'][oi]}</span> ${opt}`;
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        ul.querySelectorAll('button').forEach(b => b.disabled = true);
+        if (oi === q.answer) {
+          btn.classList.add('correct');
+          mcScore++;
+        } else {
+          btn.classList.add('wrong');
+          ul.querySelectorAll('button')[q.answer].classList.add('correct');
+        }
+        mcAnswered++;
+        if (mcAnswered === mcData.length) {
+          const sb = document.getElementById('mc-score');
+          sb.textContent = `🏆 ${mcScore} / ${mcData.length}`;
+          sb.style.display = 'inline-flex';
+        }
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    div.appendChild(ul);
+    container.appendChild(div);
+  });
+}
+
+function resetMC() { buildMC(); }
+buildMC();
+
+// ─── FILL IN BLANK — GIBI / KADAR ───
+const fibData = [
+  { before: 'Bugün hava yaz', blank: 'kadar', after: 'sıcak.', accept: ['kadar'], note: '(=eşitlik: as hot as summer)', emoji: '☀️' },
+  { before: 'Çörek, rüzgar', blank: 'gibi', after: 'hızlı koşuyor.', accept: ['gibi'], note: '(benzerlik: like the wind)', emoji: '🐹' },
+  { before: 'Ekmek, Tırmık', blank: 'kadar', after: 'çalışkan değil.', accept: ['kadar'], note: '(eşitlik: as hardworking as)', emoji: '🐹' },
+  { before: 'Gofret, bebek', blank: 'gibi', after: 'uyudu.', accept: ['gibi'], note: '(benzerlik: like a baby)', emoji: '🐾' },
+  { before: 'Çörek, Gofret', blank: 'kadar', after: 'tatlı.', accept: ['kadar'], note: '(eşitlik: as sweet as)', emoji: '🐹' },
+  { before: 'Tırmık, aslan', blank: 'gibi', after: 'cesur.', accept: ['gibi'], note: '(benzerlik: brave like a lion)', emoji: '🐾' },
+  { before: 'Sen benim', blank: 'kadar', after: 'iyi koşuyorsun.', accept: ['kadar'], note: '(eşitlik: as well as me)', emoji: '👤' },
+  { before: 'O, öğretmen', blank: 'gibi', after: 'konuşuyor.', accept: ['gibi', 'gibi/kadar*'], note: '(benzerlik: speaks like a teacher)', emoji: '👤' },
+  { before: 'İstanbul, Ankara', blank: 'kadar', after: 'büyük değil mi?', accept: ['kadar'], note: '(eşitlik: as big as Ankara)', emoji: '🏙️' },
+  { before: 'Ekmek kuş', blank: 'gibi', after: 'hafif hissediyor.', accept: ['gibi'], note: '(benzerlik: feels light like a bird)', emoji: '🐹' },
+];
+
+function buildFIB() {
+  document.getElementById('fib-score').style.display = 'none';
+  const container = document.getElementById('fib-container');
+  container.innerHTML = '';
+  fibData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'fib-sentence';
+    div.innerHTML = `
+      <span style="font-weight:700;">${i+1}. ${item.emoji}</span>
+      <span>${item.before}</span>
+      <input class="fib-input" data-idx="${i}" type="text" placeholder="gibi / kadar" autocomplete="off" autocorrect="off" spellcheck="false">
+      <span>${item.after}</span>
+      <span class="fib-feedback" id="fib-fb-${i}"></span>
+    `;
+    container.appendChild(div);
+
+    const small = document.createElement('p');
+    small.style.cssText = 'font-size:0.78rem;color:var(--text-faint);margin:0 0 0.6rem 1.6rem;';
+    small.textContent = item.note;
+    container.appendChild(small);
+  });
+}
+
+function checkFIB() {
+  let correct = 0;
+  fibData.forEach((item, i) => {
+    const input = document.querySelector(`.fib-input[data-idx="${i}"]`);
+    const fb = document.getElementById(`fib-fb-${i}`);
+    const val = input.value.trim().toLowerCase();
+    const accepted = item.accept.map(a => a.toLowerCase());
+    if (accepted.includes(val)) {
+      input.classList.add('correct'); input.classList.remove('wrong');
+      fb.textContent = '✓'; fb.className = 'fib-feedback ok';
+      correct++;
+    } else {
+      input.classList.add('wrong'); input.classList.remove('correct');
+      fb.textContent = `✗ → ${item.blank}`; fb.className = 'fib-feedback err';
+    }
+  });
+  const sb = document.getElementById('fib-score');
+  sb.textContent = `🏆 ${correct} / ${fibData.length}`;
+  sb.style.display = 'inline-flex';
+}
+
+function resetFIB() {
+  document.querySelectorAll('.fib-input').forEach(inp => {
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('.fib-feedback').forEach(fb => { fb.textContent = ''; fb.className = 'fib-feedback'; });
+  document.getElementById('fib-score').style.display = 'none';
+}
+
+buildFIB();
+
+// ─── VERB FORM EXERCISE ───
+const verbData = [
+  { prompt: 'Çörek bugün parka ______. (gelmek — ✅ olumlu, o)', answer: 'gelecek', hint: 'gel- + -ecek (3. tekil kişi: o)' },
+  { prompt: 'Ekmek yarın erken ______. (kalkmak — ❌ olumsuz, o)', answer: 'kalkmayacak', hint: 'kalk- + -ma + -yacak' },
+  { prompt: 'Gofret seninle ______? (koşmak — ❓✅ olumlu soru, o)', answer: 'koşacak mı', hint: 'koş- + -acak + " mı?"' },
+  { prompt: 'Tırmık bu hafta ______? (çalışmak — ❓❌ olumsuz soru, o)', answer: 'çalışmayacak mı', hint: 'çalış- + -ma + -yacak + " mı?"' },
+  { prompt: 'Sen havuç ______. (yemek — ❌ olumsuz, sen)', answer: 'yemeyeceksin', hint: 'ye- + -me + -yecek + -sin' },
+  { prompt: 'Biz hep birlikte ______. (oynamak — ✅ olumlu, biz)', answer: 'oynayacağız', hint: 'oyna- + -yacak + -ız → oynayacağız' },
+  { prompt: 'Çörek bu soruyu ______? (cevaplamak — ❓❌ olumsuz soru, o)', answer: 'cevaplamayacak mı', hint: 'cevapla- + -ma + -yacak + " mı?"' },
+];
+
+function buildVerb() {
+  document.getElementById('verb-score').style.display = 'none';
+  const container = document.getElementById('verb-container');
+  container.innerHTML = '';
+  verbData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.marginBottom = '0.9rem';
+    div.innerHTML = `
+      <div class="fib-sentence" style="flex-wrap:wrap;gap:0.4rem;">
+        <span style="font-weight:700;">${i+1}.</span>
+        <span style="color:var(--text-muted);font-size:0.9rem;">${item.prompt.replace('______','')}</span>
+        <input class="fib-input" data-vidx="${i}" type="text" placeholder="yazın..." autocomplete="off" autocorrect="off" spellcheck="false" style="width:200px;">
+        <span class="fib-feedback" id="verb-fb-${i}"></span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkVerb() {
+  let correct = 0;
+  verbData.forEach((item, i) => {
+    const input = document.querySelector(`.fib-input[data-vidx="${i}"]`);
+    const fb = document.getElementById(`verb-fb-${i}`);
+    const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+    if (val === item.answer.toLowerCase()) {
+      input.classList.add('correct'); input.classList.remove('wrong');
+      fb.textContent = '✓'; fb.className = 'fib-feedback ok';
+      correct++;
+    } else {
+      input.classList.add('wrong'); input.classList.remove('correct');
+      fb.innerHTML = `✗ → <em>${item.answer}</em> <span style="color:var(--text-faint);font-size:0.78rem;">${item.hint}</span>`;
+      fb.className = 'fib-feedback err';
+    }
+  });
+  const sb = document.getElementById('verb-score');
+  sb.textContent = `🏆 ${correct} / ${verbData.length}`;
+  sb.style.display = 'inline-flex';
+}
+
+function resetVerb() {
+  document.querySelectorAll('.fib-input[data-vidx]').forEach(inp => {
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('[id^="verb-fb-"]').forEach(fb => { fb.textContent = ''; fb.className = 'fib-feedback'; });
+  document.getElementById('verb-score').style.display = 'none';
+}
+
+buildVerb();
+</script>
+</body>
+</html>
